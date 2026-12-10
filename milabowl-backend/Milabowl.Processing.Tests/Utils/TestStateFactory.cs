@@ -21,6 +21,8 @@ public class ManagerGameWeekStateBuilder
     private EventRootDto _eventRoot;
     private IList<ManagerGameWeekState> _opponents;
     private int _transferCost;
+    private int _cumulativeFplScore;
+    private ManagerGameWeekState? _previousGameWeek;
 
     public ManagerGameWeekStateBuilder()
     {
@@ -93,6 +95,18 @@ public class ManagerGameWeekStateBuilder
         return this;
     }
 
+    public ManagerGameWeekStateBuilder WithCumulativeFplScore(int cumulativeFplScore)
+    {
+        _cumulativeFplScore = cumulativeFplScore;
+        return this;
+    }
+
+    public ManagerGameWeekStateBuilder WithPreviousGameWeek(ManagerGameWeekState previousGameWeek)
+    {
+        _previousGameWeek = previousGameWeek;
+        return this;
+    }
+
     public ManagerGameWeekStateBuilder WithTransferCost(int transferCost)
     {
         _transferCost = transferCost;
@@ -111,6 +125,8 @@ public class ManagerGameWeekStateBuilder
             TransferCost = _transferCost,
             AutoSubs = new AutoSub { In = new List<Sub>(), Out = new List<Sub>() },
             TotalScore = _totalScore,
+            CumulativeFplScore = _cumulativeFplScore,
+            PreviousGameWeek = _previousGameWeek,
             User = new User(
                 _faker.Random.Int(0, 100000),
                 _faker.Random.Int(0, 100000),
