@@ -46,6 +46,7 @@ public class FplImporter
                     picksRoot.ToAutoSubs(eventRootDto, players),
                     picksRoot.ActiveChip,
                     picksRoot.EntryHistory.EventTransfersCost,
+                    picksRoot.EntryHistory.TotalPoints,
                     historicGameWeeks,
                     eventRootDto,
                     new List<ManagerGameWeekState>()

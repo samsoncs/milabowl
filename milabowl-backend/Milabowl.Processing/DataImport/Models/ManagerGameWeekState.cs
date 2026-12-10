@@ -15,6 +15,7 @@ public record ManagerGameWeekState
     public ManagerGameWeekState? PreviousGameWeek { get; init; }
     public required IList<ManagerGameWeekState> History { get; init; }
     public required decimal TotalScore { get; init; }
+    public required int CumulativeFplScore { get; init; }
     public string? ActiveChip { get; init; }
     public required IReadOnlyList<ManagerGameWeekState> Opponents { get; init; }
     public required AutoSub AutoSubs { get; init; }
@@ -52,6 +53,7 @@ public static class StateFactory
         AutoSub autoSubs,
         string? activeChip,
         int transferCost,
+        int cumulativeFplScore,
         IList<ManagerGameWeekState> historicGameWeeks,
         EventRootDto eventRootDto,
         IList<ManagerGameWeekState> opponents
@@ -76,6 +78,7 @@ public static class StateFactory
             Lineup = lineup.AsReadOnly(),
             TotalScore = lineup.Sum(l => l.TotalPoints * l.Multiplier),
             TransferCost = transferCost,
+            CumulativeFplScore = cumulativeFplScore,
             TransfersIn = previousGameWeek is null
                 ? new ReadOnlyCollection<Transfer>([])
                 : lineup

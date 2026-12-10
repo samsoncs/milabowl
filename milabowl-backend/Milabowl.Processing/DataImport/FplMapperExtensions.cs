@@ -55,7 +55,7 @@ public static class FplMapperExtensions
 
     public static Event ToEvent(this EventDto @event)
     {
-        return new Event(@event.Id, @event.Name);
+        return new Event(@event.Id, @event.Name, @event.Finished && @event.DataChecked);
     }
 
     public static User ToUser(this ResultDto user)
