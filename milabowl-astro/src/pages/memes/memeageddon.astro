@@ -1,0 +1,45 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { createHash } from 'node:crypto';
+import Memeageddon from '../../components/memeageddon/Memeageddon';
+import type { Meme } from '../../components/memeageddon/tournament';
+import Layout from '../../layouts/Layout.astro';
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/memeageddon/*/*.{jpg,jpeg,png,gif,webp,JPG,JPEG,PNG,GIF,WEBP}',
+  { eager: true }
+);
+const seasons: Record<string, Meme[]> = {};
+for (const [path, image] of Object.entries(images).sort(([first], [second]) =>
+  first.localeCompare(second)
+)) {
+  const parts = path.split('/');
+  const season = parts[parts.length - 2];
+  const filename = parts[parts.length - 1];
+  const owner = filename.split('__')[0];
+  if (
+    !/^\d{2}-\d{2}$/.test(season) ||
+    !filename.includes('__') ||
+    !owner.trim()
+  ) {
+    throw new Error(
+      `Invalid tournament image: ${path}. Use <season>/<Owner>__<meme-name>.<extension>.`
+    );
+  }
+  const id = createHash('sha256')
+    .update(`${season}/${filename}`)
+    .digest('hex')
+    .slice(0, 16);
+  const asset = await getImage({
+    src: image.default,
+    format: image.default.format,
+    quality: 100,
+  });
+  (seasons[season] ??= []).push({ id, owner, src: asset.src });
+}
+---
+
+<Layout title="Memeageddon | Milabowl" enableViewTransitions>
+  <Memeageddon seasons={seasons} client:load />
+</Layout>
